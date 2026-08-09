@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELOUR | High-End Concept Atelier</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- AOS Library for Scroll Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,700;0,800;1,300&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        @media (min-width: 768px) {
+            body, a, button, img, .product-card { cursor: none !important; }
+        }
+        
+        .glow-bg {
+            background: radial-gradient(circle at 50% 20%, rgba(120, 119, 198, 0.15), transparent 50%);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #262626; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #404040; }
+
+        #bag-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 99999;
+            font-size: 1.25rem;
+            transform: translate(-50%, -50%);
+            will-change: transform;
+        }
+    </style>
+</head>
+<body class="bg-[#050505] text-neutral-100 selection:bg-white selection:text-black overflow-x-hidden glow-bg">
+
+    <!-- Preloader Screen -->
+    <div id="preloader" class="fixed inset-0 z-50 bg-[#050505] flex flex-col items-center justify-center transition-opacity duration-700">
+        <h1 class="text-3xl font-black tracking-[0.4em] uppercase mb-4 animate-pulse">VELOUR<span class="text-neutral-600">.</span></h1>
+        <div class="w-48 h-[1px] bg-neutral-800 relative overflow-hidden">
+            <div id="loader-bar" class="absolute inset-y-0 left-0 bg-white w-0 transition-all duration-300"></div>
+        </div>
+        <span id="loader-text" class="text-xs font-mono text-neutral-500 mt-3 tracking-widest">0%</span>
+    </div>
+
+    <!-- Custom Bag Cursor -->
+    <div id="bag-cursor" class="hidden md:block select-none drop-shadow-[0_0_12px_rgba(255,255,255,0.6)]">
+        👜
+    </div>
+
+    <!-- Navbar -->
+    <header class="fixed w-full z-40 bg-[#050505]/60 backdrop-blur-xl border-b border-neutral-900/80">
+        <div class="container mx-auto px-8 py-5 flex justify-between items-center">
+            <h1 class="text-lg font-black tracking-[0.3em] uppercase">VELOUR<span class="text-neutral-600">.</span></h1>
+            <nav class="hidden md:flex gap-10 text-[11px] font-bold uppercase tracking-[0.25em] text-neutral-400">
+                <a href="#home" class="hover:text-white transition duration-300">Index</a>
+                <a href="#shop" class="hover:text-white transition duration-300">Drop 01</a>
+                <a href="#vision" class="hover:text-white transition duration-300">Vision</a>
+                <a href="#contact" class="hover:text-white transition duration-300">Contact</a>
+            </nav>
+            <button class="bg-white text-black px-6 py-2.5 text-[10px] font-black uppercase tracking-[0.2em] hover:bg-neutral-200 transition duration-300">Bag [ 0 ]</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center text-center px-6">
+        <div class="absolute inset-0 z-0 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1920&q=80" class="w-full h-full object-cover opacity-30 scale-105 transform duration-1000">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/50 to-transparent"></div>
+        </div>
+        <div class="relative z-10 max-w-4xl" data-aos="fade-up" data-aos-duration="1200">
+            <span class="text-[10px] uppercase tracking-[0.4em] text-neutral-400 font-bold block mb-4 border border-neutral-800 bg-neutral-950/50 py-1.5 px-4 rounded-full w-fit mx-auto backdrop-blur-md">Limited Edition Collection 2026</span>
+            <h2 class="text-5xl md:text-8xl font-black mb-6 uppercase tracking-tight leading-[1.05]">Defying Ordinary <br><span class="text-neutral-500 font-light italic">Aesthetics.</span></h2>
+            <p class="text-neutral-400 text-sm md:text-base font-light mb-12 tracking-wide max-w-lg mx-auto">Engineered minimalism. High-grade fabrics fused with cutting-edge modern tailoring.</p>
+            <a href="#shop" class="inline-block border border-white/20 bg-white/5 backdrop-blur-md text-white px-9 py-4 text-xs font-bold uppercase tracking-[0.25em] hover:bg-white hover:text-black transition duration-500">Explore Drop</a>
+        </div>
+    </section>
+
+    <!-- Shop / Collection Section -->
+    <section id="shop" class="py-36 container mx-auto px-8">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-20">
+            <div>
+                <span class="text-[10px] uppercase tracking-[0.3em] text-neutral-500 font-bold block mb-2">Curated Catalogue</span>
+                <h3 class="text-3xl md:text-5xl font-black uppercase tracking-tight">The Artifacts</h3>
+            </div>
+            <span class="text-[10px] uppercase tracking-[0.3em] text-neutral-500 mt-4 md:mt-0 font-mono">[ 03 Items Available ]</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+            <!-- Product 1 -->
+            <div data-aos="fade-up" class="product-card group cursor-pointer">
+                <div class="overflow-hidden bg-neutral-900 aspect-[3/4] mb-5 relative border border-neutral-900">
+                    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500">
+                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition duration-500 flex items-end p-6 pointer-events-none">
+                        <button class="w-full bg-white text-black py-3 text-[10px] font-black uppercase tracking-[0.2em] shadow-2xl pointer-events-auto">Quick View</button>
+                    </div>
+                </div>
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h4 class="font-bold text-sm tracking-wide text-neutral-200">Obsidian Trench Coat</h4>
+                        <p class="text-neutral-500 text-[11px] uppercase tracking-wider mt-1">Outerwear</p>
+                    </div>
+                    <span class="font-mono text-xs tracking-wider text-neutral-300">$520.00</span>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div data-aos="fade-up" data-aos-delay="100" class="product-card group cursor-pointer">
+                <div class="overflow-hidden bg-neutral-900 aspect-[3/4] mb-5 relative border border-neutral-900">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500">
+                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition duration-500 flex items-end p-6 pointer-events-none">
+                        <button class="w-full bg-white text-black py-3 text-[10px] font-black uppercase tracking-[0.2em] shadow-2xl pointer-events-auto">Quick View</button>
+                    </div>
+                </div>
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h4 class="font-bold text-sm tracking-wide text-neutral-200">Asymmetric Silk Dress</h4>
+                        <p class="text-neutral-500 text-[11px] uppercase tracking-wider mt-1">Atelier</p>
+                    </div>
+                    <span class="font-mono text-xs tracking-wider text-neutral-300">$340.00</span>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div data-aos="fade-up" data-aos-delay="200" class="product-card group cursor-pointer">
+                <div class="overflow-hidden bg-neutral-900 aspect-[3/4] mb-5 relative border border-neutral-900">
+                    <img src="https://images.unsplash.com/photo-1495105787522-5334e3ffa0ef?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500">
+                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition duration-500 flex items-end p-6 pointer-events-none">
+                        <button class="w-full bg-white text-black py-3 text-[10px] font-black uppercase tracking-[0.2em] shadow-2xl pointer-events-auto">Quick View</button>
+                    </div>
+                </div>
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h4 class="font-bold text-sm tracking-wide text-neutral-200">Structured Wool Blazer</h4>
+                        <p class="text-neutral-500 text-[11px] uppercase tracking-wider mt-1">Tailoring</p>
+                    </div>
+                    <span class="font-mono text-xs tracking-wider text-neutral-300">$410.00</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision / Manifesto Section -->
+    <section id="vision" class="py-24 border-t border-b border-neutral-900 bg-neutral-950/40">
+        <div class="container mx-auto px-8 text-center max-w-3xl" data-aos="fade-up">
+            <span class="text-[10px] uppercase tracking-[0.4em] text-neutral-500 font-bold block mb-4">The Manifesto</span>
+            <h3 class="text-2xl md:text-4xl font-light leading-relaxed tracking-wide text-neutral-300 mb-8">
+                "We do not design clothes for the room. We design them for the silence that fills the room when you enter."
+            </h3>
+            <p class="text-neutral-500 text-xs font-mono uppercase tracking-widest">Velour Creative Studio</p>
+        </div>
+    </section>
+
+    <!-- Contact Section & Footer -->
+    <footer id="contact" class="py-36 container mx-auto px-8 text-center">
+        <div class="max-w-xl mx-auto" data-aos="fade-up">
+            <span class="text-[10px] uppercase tracking-[0.4em] text-neutral-500 font-bold block mb-3">Initiate Connection</span>
+            <h3 class="text-4xl md:text-6xl font-black uppercase tracking-tight mb-6">Let's Build Together</h3>
+            <p class="text-neutral-400 text-sm font-light mb-12">Available for bespoke projects, collaborations, and commercial inquiries through our secure channels.</p>
+            
+            <!-- Professional Social Icons -->
+            <div class="flex justify-center items-center gap-5 mb-16">
+                <!-- Instagram -->
+                <a href="https://instagram.com" target="_blank" class="w-14 h-14 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-neutral-300 hover:bg-white hover:text-black hover:border-white transition-all duration-300 shadow-2xl">
+                    <i class="fa-brands fa-instagram text-lg"></i>
+                </a>
+                <!-- WhatsApp -->
+                <a href="https://whatsapp.com" target="_blank" class="w-14 h-14 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-neutral-300 hover:bg-white hover:text-black hover:border-white transition-all duration-300 shadow-2xl">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                </a>
+                <!-- Email -->
+                <a href="mailto:contact@velouratelier.com" class="w-14 h-14 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-neutral-300 hover:bg-white hover:text-black hover:border-white transition-all duration-300 shadow-2xl">
+                    <i class="fa-regular fa-envelope text-lg"></i>
+                </a>
+            </div>
+
+            <!-- Trendy Custom Footer Quote with NOUR -->
+            <div class="mb-12 py-4 px-6 border border-neutral-900 bg-neutral-950/60 rounded-xl inline-block">
+                <p class="text-xs font-mono text-neutral-400 tracking-wider">
+                    ✨ Built with zero sleep, pure chaos, and legendary code by <span class="text-white font-bold underline decoration-neutral-500 underline-offset-4">NOUR</span>. Don't look for the bugs, they are features! 🚀
+                </p>
+            </div>
+
+            <div class="border-t border-neutral-900 pt-8 flex flex-col md:flex-row justify-between items-center text-[10px] text-neutral-600 tracking-[0.25em] uppercase">
+                <p>&copy; 2026 VELOUR ATELIER. All Rights Reserved.</p>
+                <p class="mt-4 md:mt-0 font-mono text-neutral-500">Crafted with Precision</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({ once: true, offset: 50 });
+
+        // Preloader Simulation
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            const loaderBar = document.getElementById('loader-bar');
+            const loaderText = document.getElementById('loader-text');
+            
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.floor(Math.random() * 15) + 5;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    preloader.style.opacity = '0';
+                    setTimeout(() => preloader.style.display = 'none', 700);
+                }
+                loaderBar.style.width = progress + '%';
+                loaderText.textContent = progress + '%';
+            }, 50);
+        });
+
+        // Fixed Smooth Cursor Movement
+        const bagCursor = document.getElementById('bag-cursor');
+        let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+        let cursorX = mouseX, cursorY = mouseY;
+
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function updateCursor() {
+            cursorX += (mouseX - cursorX) * 0.3;
+            cursorY += (mouseY - cursorY) * 0.3;
+            bagCursor.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0) translate(-50%, -50%)`;
+            requestAnimationFrame(updateCursor);
+        }
+        updateCursor();
+
+        // Safe hover scale
+        document.querySelectorAll('a, button, img, .product-card').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                bagCursor.style.fontSize = '1.75rem';
+            });
+            item.addEventListener('mouseleave', () => {
+                bagCursor.style.fontSize = '1.25rem';
+            });
+        });
+    </script>
+   <script>
+    // 1. منع استخدام الكليك يمين
+    document.addEventListener('contextmenu', function (e) {
+        e.preventDefault();
+    });
+
+    // 2. منع اختصارات لوحة المفاتيح الشهيرة للـ Inspect
+    document.addEventListener('keydown', function (e) {
+        if (
+            e.key === 'F12' ||
+            (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c')) ||
+            (e.ctrlKey && (e.key === 'U' || e.key === 'u' || e.key === 'S' || e.key === 's'))
+        ) {
+            e.preventDefault();
+            return false;
+        }
+    });
+    </script>
+</body>
+</html>
